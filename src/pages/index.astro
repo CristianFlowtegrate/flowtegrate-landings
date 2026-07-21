@@ -1,0 +1,56 @@
+---
+import OfertaLayout from "../layouts/OfertaLayout.astro";
+import BotonWhatsApp from "../components/BotonWhatsApp.astro";
+
+const NUMERO_WHATSAPP = "56900000000"; // reemplaza por tu número real
+---
+<OfertaLayout
+  titulo="Automatización con IA para PYMEs"
+  descripcion="Flowtegrate: automatización con IA para pymes de Curicó y el Maule. Facturas, contenido de redes y agentes de atención, sin que cambies tu forma de trabajar."
+>
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap hero-anim">
+      <span class="eyebrow">Curicó, Región del Maule</span>
+      <h1>Automatizamos las tareas repetitivas de tu negocio <em>con IA</em>.</h1>
+      <p style="font-size:1.15rem; max-width:520px;">
+        Menos horas transcribiendo facturas, redactando posts o respondiendo
+        lo mismo por WhatsApp. Más tiempo para lo que de verdad hace crecer
+        tu negocio.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Elige tu necesidad</span>
+      <h2>Dos formas de empezar</h2>
+      <div class="grid-2">
+        <a class="card" href="/automatizacion-facturas" style="text-decoration:none; display:block;">
+          <h3>Automatización de Facturas</h3>
+          <p class="mist">Tus facturas se detectan, extraen y ordenan solas.</p>
+          <p style="color:var(--rust); font-weight:600;">Ver más →</p>
+        </a>
+        <a class="card" href="/contenido-ia" style="text-decoration:none; display:block;">
+          <h3>Contenido con IA</h3>
+          <p class="mist">Un mes de redes generado con IA, con tu aprobación.</p>
+          <p style="color:var(--rust); font-weight:600;">Ver más →</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <h2>¿No estás seguro por dónde partir?</h2>
+      <p>Cuéntame tu caso por WhatsApp y te digo qué te conviene primero.</p>
+      <BotonWhatsApp
+        numero={NUMERO_WHATSAPP}
+        mensaje="Hola, vengo de la página principal de Flowtegrate y no sé por dónde empezar."
+        texto="Escribir por WhatsApp"
+      />
+    </div>
+  </section>
+</OfertaLayout>

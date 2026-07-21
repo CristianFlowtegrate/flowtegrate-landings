@@ -1,0 +1,20 @@
+---
+// Formulario de respaldo para quien prefiere no escribir por WhatsApp.
+// Usa Web3Forms (gratis, 250 envíos/mes, sin backend propio).
+// IMPORTANTE: reemplaza WEB3FORMS_ACCESS_KEY por tu access key real
+// (se obtiene gratis en https://web3forms.com).
+interface Props {
+  origen: string; // identifica de qué landing vino, va oculto en el envío
+}
+const { origen } = Astro.props;
+---
+<form class="contacto" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY" />
+  <input type="hidden" name="subject" value={`Nuevo contacto — ${origen}`} />
+  <input type="hidden" name="origen" value={origen} />
+  <input type="text" name="nombre" placeholder="Tu nombre" required />
+  <input type="text" name="telefono" placeholder="WhatsApp o teléfono" required />
+  <input type="text" name="negocio" placeholder="Nombre de tu negocio" />
+  <textarea name="mensaje" placeholder="Cuéntame brevemente qué necesitas" rows="3"></textarea>
+  <button class="btn btn-outline" type="submit">Enviar</button>
+</form>

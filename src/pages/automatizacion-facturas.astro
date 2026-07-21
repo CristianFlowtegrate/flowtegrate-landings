@@ -1,0 +1,137 @@
+---
+import OfertaLayout from "../layouts/OfertaLayout.astro";
+import BotonWhatsApp from "../components/BotonWhatsApp.astro";
+import FormularioContacto from "../components/FormularioContacto.astro";
+
+const NUMERO_WHATSAPP = "56900000000"; // reemplaza por tu número real
+const MENSAJE_WA = "Hola, vengo de la página de Automatización de Facturas y quiero saber más.";
+---
+<OfertaLayout
+  titulo="Automatización de Facturas"
+  descripcion="Tus facturas se detectan, extraen y ordenan solas, sin transcribir un solo dato a mano. Automatización con IA para constructoras y pymes en Curicó y el Maule."
+>
+  <!-- HERO -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap hero-anim">
+      <span class="eyebrow">Automatización de procesos · Curicó, Maule</span>
+      <h1>Tus facturas se ordenan solas, <em>sin que nadie las transcriba</em> a mano.</h1>
+      <p style="font-size:1.15rem; max-width:520px;">
+        Un sistema con IA revisa tu correo, extrae los datos de cada factura
+        (proveedor, monto, fecha, IVA) y los deja ordenados en una planilla —
+        todos los días, sin que tengas que abrir un solo PDF.
+      </p>
+      <p style="margin-top: 22px;">
+        <BotonWhatsApp numero={NUMERO_WHATSAPP} mensaje={MENSAJE_WA} texto="Cuéntame cómo funciona" />
+      </p>
+    </div>
+  </section>
+
+  <!-- PRUEBA SOCIAL (honesta — sin inventar números) -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Caso real en desarrollo</span>
+      <h2>Lo estamos aplicando hoy en una constructora de la zona</h2>
+      <div class="card">
+        <p>
+          Una constructora familiar de la región nos pidió resolver exactamente esto:
+          facturas que llegaban por correo y se revisaban una por una, a mano,
+          con el riesgo de errores y facturas traspapeladas. Hoy el sistema
+          las detecta, extrae los datos y las deja registradas automáticamente.
+        </p>
+        <p class="nota-honesta">
+          Estamos documentando los resultados exactos (horas ahorradas por semana,
+          facturas procesadas) para publicarlos aquí como caso medido. Si quieres,
+          te muestro el sistema funcionando en vivo por videollamada.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA (secuencia real → numerado) -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>Tres pasos, sin que cambies tu forma de trabajar</h2>
+
+      <div class="paso">
+        <div class="paso-num">01</div>
+        <div>
+          <h3>Diagnóstico</h3>
+          <p>Revisamos cómo te llegan hoy las facturas y qué datos necesitas extraer de cada una.</p>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">02</div>
+        <div>
+          <h3>Construcción</h3>
+          <p>Armamos el sistema y lo probamos con tus propias facturas reales antes de dejarlo funcionando solo.</p>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">03</div>
+        <div>
+          <h3>Entrega y mantención</h3>
+          <p>Queda funcionando todos los días. Si algo falla o cambia un formato, te avisamos y lo ajustamos — incluido en el mantenimiento mensual.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIO -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Inversión</span>
+      <h2>Precio claro, sin sorpresas</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Instalación</h3>
+          <p class="precio-placa">$900.000 – $2.000.000 CLP</p>
+          <p class="mist" style="margin-top:10px; font-size:0.9rem;">Según cantidad de proveedores y formatos de factura.</p>
+        </div>
+        <div class="card">
+          <h3>Mantención mensual</h3>
+          <p class="precio-placa">desde $60.000 CLP/mes</p>
+          <p class="mist" style="margin-top:10px; font-size:0.9rem;">Monitoreo, alertas y ajustes cuando cambia algo.</p>
+        </div>
+      </div>
+      <p style="margin-top:24px;">
+        <BotonWhatsApp numero={NUMERO_WHATSAPP} mensaje={MENSAJE_WA} texto="Pedir cotización" />
+      </p>
+    </div>
+  </section>
+
+  <!-- GARANTÍA -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Garantía</span>
+      <h2>Si no funciona con tus facturas, no pagas la instalación</h2>
+      <p>
+        Probamos el sistema con tus propias facturas antes de cobrar. Si en la
+        prueba no logra extraer los datos correctamente, no sigues adelante y
+        no pagas nada.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <h2>¿Conversamos 15 minutos?</h2>
+      <p>Cuéntame cómo manejas tus facturas hoy y te digo si esto te sirve — sin compromiso.</p>
+      <div class="grid-2">
+        <div>
+          <BotonWhatsApp numero={NUMERO_WHATSAPP} mensaje={MENSAJE_WA} texto="Escribir por WhatsApp" />
+        </div>
+        <div>
+          <FormularioContacto origen="Landing: Automatización de Facturas" />
+        </div>
+      </div>
+    </div>
+  </section>
+</OfertaLayout>

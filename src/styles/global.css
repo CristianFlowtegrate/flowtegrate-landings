@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* --- Paleta: "panel de control de taller" --- */
+  --ink: #1E2B24;        /* verde-botella casi negro — texto principal */
+  --paper: #EFE8D6;      /* papel envejecido, cálido */
+  --paper-raised: #F7F3E7; /* tarjetas, un tono más claro que el fondo */
+  --rust: #A6431E;       /* óxido / teja — acento primario, llamados a la acción */
+  --rust-dark: #7E3116;
+  --vineyard: #3E5C3A;   /* verde viña del Maule — acento secundario */
+  --brass: #B08D45;      /* bronce envejecido — líneas, divisores, "cañería" */
+  --mist: #8A8677;       /* gris piedra — texto secundario */
+  --line: rgba(30, 43, 36, 0.12);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius: 4px;
+  --max-w: 760px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.4em;
+  color: var(--ink);
+}
+
+h1 { font-size: clamp(2.2rem, 5vw + 1rem, 3.6rem); }
+h2 { font-size: clamp(1.5rem, 2.6vw + 1rem, 2.1rem); }
+h3 { font-size: 1.15rem; }
+
+em { font-style: italic; color: var(--rust); font-family: var(--font-display); }
+
+p { margin: 0 0 1em; color: var(--ink); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vineyard);
+  display: inline-block;
+  margin-bottom: 0.9em;
+}
+
+.mist { color: var(--mist); }
+
+a { color: var(--rust); }
+
+/* ---------- Contenedor de sección con la "línea de flujo" ---------- */
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  position: relative;
+  padding: 64px 0;
+  border-bottom: 1px solid var(--line);
+}
+.section:last-of-type { border-bottom: none; }
+
+/* Línea de flujo: recorre el margen izquierdo del contenido, conectando
+   cada sección como una cañería. Es el elemento firma de la marca. */
+.section::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(calc(-1 * var(--max-w) / 2 - 22px));
+  top: 0;
+  bottom: -1px;
+  width: 2px;
+  background: var(--brass);
+  opacity: 0.55;
+}
+@media (max-width: 860px) {
+  .section::before { display: none; }
+}
+.section:first-of-type::before { top: 48px; }
+
+.valvula {
+  position: absolute;
+  left: 50%;
+  transform: translateX(calc(-1 * var(--max-w) / 2 - 22px - 5px));
+  top: 64px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--brass);
+}
+@media (max-width: 860px) { .valvula { display: none; } }
+
+/* ---------- Botón principal ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 15px 28px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 3px solid var(--vineyard); outline-offset: 2px; }
+
+.btn-primary {
+  background: var(--rust);
+  color: var(--paper-raised);
+  box-shadow: 0 2px 0 var(--rust-dark);
+}
+.btn-primary:hover { background: var(--rust-dark); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+/* ---------- Tarjetas ---------- */
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* ---------- Precio ---------- */
+.precio-placa {
+  font-family: var(--font-mono);
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Pasos numerados (secuencia real: 01-02-03) ---------- */
+.paso {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+.paso-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--brass);
+  border: 1.5px solid var(--brass);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Header / Footer ---------- */
+header.site {
+  padding: 20px 0;
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  text-decoration: none;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.wordmark em { font-style: normal; color: var(--rust); }
+
+footer.site {
+  padding: 40px 0 60px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--mist);
+}
+
+/* ---------- Nota honesta (sin datos inventados) ---------- */
+.nota-honesta {
+  font-size: 0.85rem;
+  color: var(--mist);
+  border-left: 2px solid var(--brass);
+  padding-left: 14px;
+  margin-top: 14px;
+}
+
+/* ---------- Animación de entrada, discreta ---------- */
+@keyframes subir {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-anim > * {
+  animation: subir 0.6s ease both;
+}
+.hero-anim > *:nth-child(2) { animation-delay: 0.08s; }
+.hero-anim > *:nth-child(3) { animation-delay: 0.16s; }
+.hero-anim > *:nth-child(4) { animation-delay: 0.24s; }
+
+/* ---------- Formulario ---------- */
+form.contacto {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+}
+form.contacto input, form.contacto textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+form.contacto input:focus, form.contacto textarea:focus {
+  outline: 2px solid var(--vineyard);
+  outline-offset: 1px;
+}

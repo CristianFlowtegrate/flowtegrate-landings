@@ -1,0 +1,135 @@
+---
+import OfertaLayout from "../layouts/OfertaLayout.astro";
+import BotonWhatsApp from "../components/BotonWhatsApp.astro";
+import FormularioContacto from "../components/FormularioContacto.astro";
+
+const NUMERO_WHATSAPP = "56900000000"; // reemplaza por tu número real
+const MENSAJE_WA = "Hola, vengo de la página de Contenido con IA y quiero saber más.";
+---
+<OfertaLayout
+  titulo="Contenido con IA para tus redes"
+  descripcion="Un mes de contenido para Instagram y Facebook —copys, imágenes y calendario— generado con IA y aprobado por ti antes de publicar. Para retail y comercio en Curicó y el Maule."
+>
+  <!-- HERO -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap hero-anim">
+      <span class="eyebrow">Contenido con IA · Curicó, Maule</span>
+      <h1>Un mes de contenido para tus redes, <em>sin que tengas que sentarte a crearlo</em>.</h1>
+      <p style="font-size:1.15rem; max-width:520px;">
+        Copys, imágenes y calendario editorial generados con IA a partir de tu
+        marca — tú solo apruebas antes de que salga publicado.
+      </p>
+      <p style="margin-top: 22px;">
+        <BotonWhatsApp numero={NUMERO_WHATSAPP} mensaje={MENSAJE_WA} texto="Cuéntame cómo funciona" />
+      </p>
+    </div>
+  </section>
+
+  <!-- PRUEBA SOCIAL (honesta — sin inventar números) -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Caso real en desarrollo</span>
+      <h2>Ya lo estamos usando en un negocio de retail de la zona</h2>
+      <div class="card">
+        <p>
+          Un negocio de floristería y venta de ropa de fardos nos pidió resolver
+          la falta de tiempo para generar contenido consistente. Hoy el sistema
+          genera el copy y la imagen de cada publicación siguiendo su paleta y
+          tono de marca, y arma el calendario del mes.
+        </p>
+        <p class="nota-honesta">
+          Estamos documentando los resultados exactos (horas ahorradas, alcance
+          antes/después) para publicarlos aquí como caso medido. Si quieres,
+          te muestro ejemplos reales de las piezas generadas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA (secuencia real → numerado) -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>Tres pasos, con tu aprobación en cada tanda</h2>
+
+      <div class="paso">
+        <div class="paso-num">01</div>
+        <div>
+          <h3>Guía de marca</h3>
+          <p>Definimos juntos tu paleta, tono y qué NO debe aparecer nunca en tu contenido.</p>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">02</div>
+        <div>
+          <h3>Generación</h3>
+          <p>La IA arma el calendario del mes: copy, hashtags e imagen para cada publicación.</p>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">03</div>
+        <div>
+          <h3>Tu aprobación</h3>
+          <p>Revisas cada tanda antes de que se publique. Nada sale sin tu visto bueno.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIO -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Inversión</span>
+      <h2>Precio claro, sin sorpresas</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Setup inicial</h3>
+          <p class="precio-placa">$150.000 – $350.000 CLP</p>
+          <p class="mist" style="margin-top:10px; font-size:0.9rem;">Guía de marca + primer calendario del mes.</p>
+        </div>
+        <div class="card">
+          <h3>Gestión mensual</h3>
+          <p class="precio-placa">desde $90.000 CLP/mes</p>
+          <p class="mist" style="margin-top:10px; font-size:0.9rem;">Calendario, generación y ajustes cada mes.</p>
+        </div>
+      </div>
+      <p style="margin-top:24px;">
+        <BotonWhatsApp numero={NUMERO_WHATSAPP} mensaje={MENSAJE_WA} texto="Pedir cotización" />
+      </p>
+    </div>
+  </section>
+
+  <!-- GARANTÍA -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Garantía</span>
+      <h2>Nada se publica sin que lo apruebes</h2>
+      <p>
+        Toda pieza generada pasa por tu revisión antes de salir. Si el primer
+        lote no calza con tu marca, lo ajustamos sin costo hasta que sí calce.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <h2>¿Conversamos 15 minutos?</h2>
+      <p>Cuéntame cómo manejas hoy tus redes y te muestro cómo quedaría con IA — sin compromiso.</p>
+      <div class="grid-2">
+        <div>
+          <BotonWhatsApp numero={NUMERO_WHATSAPP} mensaje={MENSAJE_WA} texto="Escribir por WhatsApp" />
+        </div>
+        <div>
+          <FormularioContacto origen="Landing: Contenido con IA" />
+        </div>
+      </div>
+    </div>
+  </section>
+</OfertaLayout>
