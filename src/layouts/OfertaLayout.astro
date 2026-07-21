@@ -6,6 +6,9 @@ interface Props {
   descripcion: string;
 }
 const { titulo, descripcion } = Astro.props;
+
+// URL absoluta de esta página, usada para el canonical y para Open Graph.
+const urlActual = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="es">
@@ -14,7 +17,20 @@ const { titulo, descripcion } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo} · Flowtegrate</title>
     <meta name="description" content={descripcion} />
+    <link rel="canonical" href={urlActual} />
+    <meta name="theme-color" content="#1E2B24" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph: cómo se ve el link al compartirlo por WhatsApp/Instagram/Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${titulo} · Flowtegrate`} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={urlActual} />
+    <meta property="og:image" content={new URL("/og-image.png", Astro.site)} />
+    <meta property="og:locale" content="es_CL" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <header class="site">

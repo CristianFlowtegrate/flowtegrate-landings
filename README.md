@@ -75,3 +75,24 @@ Cloudflare Pages reconstruye y publica automáticamente con cada `push` a `main`
 - [Astro](https://astro.build) — HTML-first, cero JS por defecto
 - Tipografías: Fraunces (display) + IBM Plex Sans (texto) + IBM Plex Mono (datos/precios), vía Google Fonts
 - Sin frameworks de CSS — tokens de diseño propios en `src/styles/global.css`
+- `@astrojs/sitemap` — genera `sitemap-index.xml` automáticamente en cada build
+
+## ✅ Checklist de robustez — local
+
+- [ ] `npm run build` termina sin errores (es tu prueba de fuego antes de cualquier `git push`)
+- [ ] `npm run preview` y revisar las 4 páginas (home, facturas, contenido, **404**) en el navegador
+- [ ] Probar en móvil real o con las DevTools (F12 → ícono de celular) — el diseño es mobile-first
+- [ ] Los 3 botones de WhatsApp abren el chat con el texto correcto pre-cargado (pruébalo tú mismo)
+- [ ] El formulario de contacto llega a tu email (mándate una prueba real)
+- [ ] `git status` sin cambios pendientes antes de dar por cerrada una sesión de trabajo
+
+## ✅ Checklist de robustez — producción (antes de anunciar el sitio a un cliente)
+
+- [ ] Dominio conectado con **HTTPS activo** (candado verde en el navegador — Cloudflare lo emite solo, tarda unos minutos)
+- [ ] Probar `flowtegrate.com` **y** `www.flowtegrate.com` — ambos deben cargar
+- [ ] Compartir un link tuyo por WhatsApp a ti mismo y confirmar que se ve la vista previa (imagen + título + descripción — viene de los tags Open Graph que ya están configurados)
+- [ ] Revisar `flowtegrate.com/robots.txt` y `flowtegrate.com/sitemap-index.xml` — deben cargar (ayudan a que Google indexe el sitio)
+- [ ] Entrar a una URL que no existe (ej. `flowtegrate.com/asdasd`) y confirmar que aparece tu página 404, no un error genérico de Cloudflare
+- [ ] Correr una auditoría de [PageSpeed Insights](https://pagespeed.web.dev) contra tu dominio ya publicado — con Astro (cero JS) deberías estar cerca de 100 en Performance
+- [ ] Verificar el dominio en **Google Search Console** (gratis) para que aparezcas en búsquedas — importante para el canal de Google de mediano plazo
+- [ ] (Opcional, cuando tengas tiempo) reemplazar `public/og-image.png` y `public/apple-touch-icon.png` — son placeholders generados con la paleta de marca; sirven, pero una versión hecha a mano con tu logo real se ve mejor

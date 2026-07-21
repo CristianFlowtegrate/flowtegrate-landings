@@ -1,0 +1,30 @@
+---
+import OfertaLayout from "../layouts/OfertaLayout.astro";
+import BotonWhatsApp from "../components/BotonWhatsApp.astro";
+
+const NUMERO_WHATSAPP = "56900000000"; // reemplaza por tu número real
+---
+<OfertaLayout
+  titulo="Página no encontrada"
+  descripcion="Esta página no existe o se movió."
+>
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap hero-anim">
+      <span class="eyebrow">Error 404</span>
+      <h1>Esta página <em>se perdió en el flujo</em>.</h1>
+      <p style="font-size:1.1rem; max-width:480px;">
+        El enlace que seguiste no existe o cambió de dirección. Vuelve al
+        inicio o escríbeme directo si buscabas algo puntual.
+      </p>
+      <p style="margin-top:22px; display:flex; gap:14px; flex-wrap:wrap;">
+        <a class="btn btn-outline" href="/">Volver al inicio</a>
+        <BotonWhatsApp
+          numero={NUMERO_WHATSAPP}
+          mensaje="Hola, llegué a una página que no encontré en flowtegrate.com"
+          texto="Escribir por WhatsApp"
+        />
+      </p>
+    </div>
+  </section>
+</OfertaLayout>
