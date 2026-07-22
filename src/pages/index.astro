@@ -2,12 +2,13 @@
 import OfertaLayout from "../layouts/OfertaLayout.astro";
 import BotonWhatsApp from "../components/BotonWhatsApp.astro";
 
-const NUMERO_WHATSAPP = "56928188131"; 
+const NUMERO_WHATSAPP = "56928188131";
 ---
 <OfertaLayout
   titulo="Automatización con IA para PYMEs"
   descripcion="Flowtegrate: automatización con IA para pymes de Curicó y el Maule. Facturas, contenido de redes y agentes de atención, sin que cambies tu forma de trabajar."
 >
+  <!-- HERO -->
   <section class="section">
     <div class="valvula"></div>
     <div class="wrap hero-anim">
@@ -18,14 +19,138 @@ const NUMERO_WHATSAPP = "56928188131";
         lo mismo por WhatsApp. Más tiempo para lo que de verdad hace crecer
         tu negocio.
       </p>
+      <p style="margin-top:22px; display:flex; gap:14px; flex-wrap:wrap;">
+        <BotonWhatsApp
+          numero={NUMERO_WHATSAPP}
+          mensaje="Hola, vengo de la página principal de Flowtegrate y quiero saber más."
+          texto="Escribir por WhatsApp"
+        />
+        <a class="btn btn-outline" href="#servicios">Ver servicios y precios</a>
+      </p>
     </div>
   </section>
 
+  <!-- MERCADOS QUE ATENDEMOS -->
   <section class="section">
     <div class="valvula"></div>
     <div class="wrap">
+      <span class="eyebrow">A quién ayudamos</span>
+      <h2>Entendemos el día a día de tu rubro</h2>
+      <div class="grid-mercados">
+        <div class="tarjeta-mercado">
+          <div class="icono-circulo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M9 12h.01M15 12h.01M9 8h.01M15 8h.01"/></svg>
+          </div>
+          <div>
+            <h3>Construcción</h3>
+            <p>Facturas y cotizaciones que llegan por correo y hoy se revisan una por una, a mano.</p>
+          </div>
+        </div>
+        <div class="tarjeta-mercado">
+          <div class="icono-circulo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <div>
+            <h3>Retail y comercio</h3>
+            <p>Contenido de redes que se queda sin publicar por falta de tiempo para crearlo.</p>
+          </div>
+        </div>
+        <div class="tarjeta-mercado">
+          <div class="icono-circulo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-1.5 0-2 1-2 2 0 1 .5 2 .5 3.5S9.5 10 9 12c-.5 2 0 5 1.5 8 .5 1 1 1 1.5 0 .3-.6.5-1.3.5-2 0-.7.2-1.4.5-2s.8-.3 1 0c.3.6.5 1.3.5 2 0 .7.2 1.4.5 2 .5 1 1 1 1.5 0 1.5-3 2-6 1.5-8-.5-2-1.5-3-1.5-4.5S15 5 15 4c0-1-.5-2-2-2-.3 0-.7 0-1 0Z"/></svg>
+          </div>
+          <div>
+            <h3>Clínicas dentales y estéticas</h3>
+            <p>Agenda con no-shows evitables por falta de recordatorios automáticos.</p>
+          </div>
+        </div>
+        <div class="tarjeta-mercado">
+          <div class="icono-circulo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h5v-6h2v6h5a1 1 0 0 0 1-1V10"/></svg>
+          </div>
+          <div>
+            <h3>Inmobiliarias y corredoras</h3>
+            <p>Leads que se enfrían porque nadie responde en los primeros minutos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS POR NIVEL -->
+  <section class="section section-tinte" id="servicios">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Cómo empezar</span>
+      <h2>Tres niveles, según lo que necesites hoy</h2>
+      <div class="grid-tiers">
+        <div class="tier">
+          <span class="tier-badge">Entrada</span>
+          <h3>Automatización puntual</h3>
+          <p class="precio-placa">$70.000 – $550.000 CLP</p>
+          <ul>
+            <li>Ficha de Google Business optimizada</li>
+            <li>Landing exprés de una página</li>
+            <li>Pack de contenido con IA (redes)</li>
+            <li>Diagnóstico exprés de tu proceso</li>
+          </ul>
+          <BotonWhatsApp numero={NUMERO_WHATSAPP} mensaje="Hola, me interesa una automatización puntual (nivel Entrada)." texto="Consultar" variante="outline" />
+        </div>
+        <div class="tier destacado">
+          <span class="tier-badge">Más elegido</span>
+          <h3>Sistema instalado</h3>
+          <p class="precio-placa">$900.000 – $3.000.000 CLP</p>
+          <ul>
+            <li>Automatización de facturas o documentos</li>
+            <li>Agente de WhatsApp con calificación de leads</li>
+            <li>Combo multimedia mensual</li>
+            <li>Prueba con tus propios datos antes de cobrar</li>
+          </ul>
+          <BotonWhatsApp numero={NUMERO_WHATSAPP} mensaje="Hola, me interesa un sistema instalado (nivel Sistema Instalado)." texto="Pedir cotización" />
+        </div>
+        <div class="tier">
+          <span class="tier-badge">Recurrente</span>
+          <h3>Mantención mensual</h3>
+          <p class="precio-placa">$25.000 – $249.000 CLP/mes</p>
+          <ul>
+            <li>Monitoreo y alertas de error</li>
+            <li>Ajustes cuando cambia una API o formato</li>
+            <li>Reporte mensual de resultados</li>
+            <li>Soporte directo por WhatsApp</li>
+          </ul>
+          <BotonWhatsApp numero={NUMERO_WHATSAPP} mensaje="Hola, quiero saber más sobre la mantención mensual." texto="Consultar" variante="outline" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ FUNCIONA (evidencia real, no inventada) -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Por qué la velocidad importa</span>
+      <h2>Responder rápido no es un detalle — es lo que decide la venta</h2>
+      <div class="stat-callout">
+        <div class="stat-numero">21x</div>
+        <div>
+          <p>Un lead contactado en los primeros 5 minutos tiene 21 veces más probabilidad de calificar que uno contactado a los 30 minutos.</p>
+          <span class="stat-fuente">Estudio de Lead Response Management, MIT Sloan / InsideSales.com</span>
+        </div>
+      </div>
+      <p style="max-width:560px;">
+        Por eso nuestro primer sistema, en cualquier proyecto, es que tu
+        negocio responda solo en cuestión de segundos por WhatsApp — antes
+        de automatizar nada más, esto ya cambia cuántos clientes cierras.
+      </p>
+    </div>
+  </section>
+
+  <!-- CASOS -->
+  <section class="section section-tinte">
+    <div class="valvula"></div>
+    <div class="wrap">
       <span class="eyebrow">Elige tu necesidad</span>
-      <h2>Dos formas de empezar</h2>
+      <h2>Dos casos que ya estamos construyendo en la zona</h2>
       <div class="grid-2">
         <a class="card" href="/automatizacion-facturas" style="text-decoration:none; display:block;">
           <h3>Automatización de Facturas</h3>
@@ -41,6 +166,33 @@ const NUMERO_WHATSAPP = "56928188131";
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section class="section">
+    <div class="valvula"></div>
+    <div class="wrap">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Antes de que preguntes</h2>
+
+      <details class="faq-item">
+        <summary>¿Necesito saber de tecnología para usar esto?</summary>
+        <p>No. Tú sigues trabajando como siempre (por correo, WhatsApp o tu planilla); el sistema corre por detrás y te avisa si algo necesita tu revisión.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué pasa si el sistema falla o cambia algo en WhatsApp/Google?</summary>
+        <p>Por eso existe la mantención mensual: monitoreamos el sistema y lo ajustamos apenas algo cambia, antes de que te afecte.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cuánto tiempo toma implementarlo?</summary>
+        <p>Depende del nivel: una automatización puntual puede estar lista en horas o pocos días; un sistema instalado toma 1-2 semanas, incluyendo pruebas con tus propios datos antes de cobrarte.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Y si no me sirve una vez instalado?</summary>
+        <p>Probamos el sistema con tus datos reales antes de darlo por terminado. Si en esa prueba no funciona como se prometió, no sigues adelante.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
   <section class="section">
     <div class="valvula"></div>
     <div class="wrap">
