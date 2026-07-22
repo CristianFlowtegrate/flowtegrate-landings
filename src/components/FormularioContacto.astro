@@ -4,15 +4,14 @@
 // Solo 3 campos visibles a propósito: la evidencia de HubSpot (40.000+ landing
 // pages analizadas) muestra que formularios de 3 campos o menos convierten
 // 120% mejor, con caída marcada justo después del tercer campo.
-// IMPORTANTE: reemplaza WEB3FORMS_ACCESS_KEY por tu access key real
-// (se obtiene gratis en https://web3forms.com).
+// Access key pública de Web3Forms (se obtiene gratis en https://web3forms.com).
 interface Props {
   origen: string; // identifica de qué landing vino, va oculto en el envío
 }
 const { origen } = Astro.props;
 ---
 <form class="contacto" action="https://api.web3forms.com/submit" method="POST">
-  <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY" />
+  <input type="hidden" name="access_key" value="9733a1e6-dfb4-4095-a2e8-0b03c430ff98" />
   <input type="hidden" name="subject" value={`Nuevo contacto — ${origen}`} />
   <input type="hidden" name="origen" value={origen} />
   <input type="text" name="nombre" placeholder="Tu nombre" required aria-label="Tu nombre" />
