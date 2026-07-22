@@ -1,6 +1,9 @@
 ---
 // Formulario de respaldo para quien prefiere no escribir por WhatsApp.
 // Usa Web3Forms (gratis, 250 envíos/mes, sin backend propio).
+// Solo 3 campos visibles a propósito: la evidencia de HubSpot (40.000+ landing
+// pages analizadas) muestra que formularios de 3 campos o menos convierten
+// 120% mejor, con caída marcada justo después del tercer campo.
 // IMPORTANTE: reemplaza WEB3FORMS_ACCESS_KEY por tu access key real
 // (se obtiene gratis en https://web3forms.com).
 interface Props {
@@ -12,9 +15,8 @@ const { origen } = Astro.props;
   <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY" />
   <input type="hidden" name="subject" value={`Nuevo contacto — ${origen}`} />
   <input type="hidden" name="origen" value={origen} />
-  <input type="text" name="nombre" placeholder="Tu nombre" required />
-  <input type="text" name="telefono" placeholder="WhatsApp o teléfono" required />
-  <input type="text" name="negocio" placeholder="Nombre de tu negocio" />
-  <textarea name="mensaje" placeholder="Cuéntame brevemente qué necesitas" rows="3"></textarea>
+  <input type="text" name="nombre" placeholder="Tu nombre" required aria-label="Tu nombre" />
+  <input type="tel" name="telefono" placeholder="WhatsApp o teléfono" required aria-label="WhatsApp o teléfono" />
+  <textarea name="mensaje" placeholder="Tu negocio y qué necesitas (breve)" rows="3" required aria-label="Tu negocio y qué necesitas"></textarea>
   <button class="btn btn-outline" type="submit">Enviar</button>
 </form>
